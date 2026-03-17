@@ -1,0 +1,200 @@
+/* 1. นำเข้าฟอนต์และตั้งค่าพื้นฐาน */
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #00d4ff;      /* สีฟ้าสว่าง */
+    --secondary-color: #007bff;    /* สีน้ำเงินเข้ม */
+    --bg-dark: #0a0a0b;            /* พื้นหลังดำลึก */
+    --card-bg: #1a1a1c;            /* พื้นหลังการ์ด/ฟอร์ม */
+    --text-main: #f8f9fa;          /* สีตัวอักษรหลัก */
+    --accent-gradient: linear-gradient(45deg, #007bff, #00d4ff);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* 2. Navbar - โปร่งแสงสไตล์ Glassmorphism */
+.navbar {
+    background: rgba(10, 10, 11, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 15px 0;
+}
+
+.navbar-brand img {
+    height: 40px;
+    filter: brightness(1.2);
+}
+
+.nav-link {
+    font-weight: 400;
+    transition: 0.3s;
+    color: rgba(255,255,255,0.8) !important;
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+/* 3. Hero Banner - ใหญ่และคมชัด */
+.hero-banner {
+    background: linear-gradient(rgba(0,0,0,0.6), var(--bg-dark)), 
+                url('https://image.tmdb.org/t/p/original/nEwmL7nCXUuf4rEbMHBPNka1jy7.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-banner h1 {
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text; /* สำหรับ Chrome/Safari */
+    background-clip: text;         /* เพิ่มบรรทัดนี้ เส้นหยักจะหายไป */
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    text-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+/* 4. Movie Card - มี Animation เมื่อ Hover */
+.movie-card {
+    background: var(--card-bg) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 16px !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.movie-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.movie-card .card-img-top {
+    height: 400px;
+    object-fit: cover;
+    border-radius: 16px 16px 0 0;
+}
+
+.movie-card .card-body {
+    padding: 1.5rem;
+    color: white;
+}
+
+.card-title {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+/* 5. Buttons - ไล่เฉดสี */
+.btn-primary {
+    background: var(--accent-gradient) !important;
+    border: none !important;
+    border-radius: 30px !important;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 8px 20px rgba(0, 212, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+/* 6. Contact Section & Form - ปรับให้เต็มและสวยงาม */
+#contact {
+    background-color: transparent !important; /* ลบสีเทาอ่อนออก */
+    padding: 80px 0;
+}
+
+#contact .border {
+    background: var(--card-bg) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 20px !important;
+    padding: 40px !important;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+}
+
+#contact h2 {
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: var(--primary-color);
+}
+
+.form-label {
+    color: #ccc;
+    margin-bottom: 8px;
+    font-weight: 400;
+}
+
+.form-control {
+    background: rgba(0, 0, 0, 0.3) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 8px rgba(0, 212, 255, 0.3) !important;
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #198754, #28a745) !important;
+    border: none !important;
+    border-radius: 30px !important;
+    padding: 12px !important;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* 7. About Section */
+#about {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 20px;
+    color: white !important;
+}
+
+/* 8. Modal & Footer */
+.modal-content {
+    background: var(--card-bg);
+    color: white;
+    border: 1px solid var(--primary-color);
+    border-radius: 20px;
+}
+
+footer {
+    background: #050505;
+    padding: 50px 0;
+    margin-top: 80px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.social-links a {
+    color: white;
+    font-size: 1.8rem;
+    margin: 0 15px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+    transform: translateY(-5px);
+}
